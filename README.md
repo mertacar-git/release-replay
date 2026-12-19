@@ -78,6 +78,8 @@ jobs:
 
 The action writes a job summary with the README line and the failing expectation. Use an ordinary test runner without deployment credentials. Release Replay runs the bin code under the runner's account with a ten-second limit per contract. Package installations skip npm lifecycle scripts. Packages with dependencies may require npm registry access.
 
+This repository uses the action to verify [its own CLI help](docs/cli-contract.md) against the published v0.1.0 archive on pull requests.
+
 ## Development
 
 ```sh
