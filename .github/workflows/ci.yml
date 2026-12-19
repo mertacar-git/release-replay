@@ -1,0 +1,50 @@
+name: Release Replay CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run demo
+  action-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node demo/demo.mjs "${{ runner.temp }}/replay-demo"
+      - id: regression
+        uses: ./
+        continue-on-error: true
+        with:
+          baseline: ${{ runner.temp }}/replay-demo/baseline.tgz
+          candidate: ${{ runner.temp }}/replay-demo/candidate.tgz
+          readme: demo/contracts.md
+      - uses: ./
+        with:
+          baseline: ${{ runner.temp }}/replay-demo/baseline.tgz
+          candidate: ${{ runner.temp }}/replay-demo/baseline.tgz
+          readme: demo/contracts.md
+      - shell: bash
+        env:
+          REPLAY_OUTCOME: ${{ steps.regression.outcome }}
+          REPLAY_CODE: ${{ steps.regression.outputs.exit-code }}
+        run: |
+          test "$REPLAY_OUTCOME" = failure
+          test "$REPLAY_CODE" = 1

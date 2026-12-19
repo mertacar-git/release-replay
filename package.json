@@ -1,0 +1,11 @@
+{
+  "name": "release-replay",
+  "version": "0.1.0",
+  "description": "Replay documented CLI contracts against two packed npm releases",
+  "type": "module",
+  "bin": { "release-replay": "cli.mjs" },
+  "files": ["cli.mjs", "replay.mjs"],
+  "scripts": { "test": "node --test", "demo": "node demo/demo.mjs" },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}
