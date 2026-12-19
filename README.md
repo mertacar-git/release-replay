@@ -2,13 +2,14 @@
 
 Release Replay tests documented CLI behavior against two npm package archives. It installs each archive in a separate temporary consumer project, runs the same README contracts, and reports the first version that breaks each expectation.
 
-[GitHub Actions demo](https://github.com/mertacar-git/release-replay/actions/workflows/ci.yml)
+[GitHub Actions demo](https://github.com/mertacar-git/release-replay/actions/runs/50501594425) · [Engineering case study](https://mertacar-git.github.io/portfolio/#/blog/release-replay-case-study)
 
 ## See a regression
 
-Run `npm run demo` with Node.js 22 or newer and npm installed. The demo packs two versions of a small CLI and checks their JSON output.
+The terminal demo packs and installs two versions of a small CLI, then checks their JSON output. Run it from this repo with Node.js 22 or newer.
 
 ```text
+$ npm run --silent demo
 PASS  baseline 1.0.0 satisfies the documented JSON contract
 REGRESSION  candidate 1.1.0 missing JSON field "items"
 ```
