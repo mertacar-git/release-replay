@@ -1,0 +1,28 @@
+name: Published CLI contract
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch published baseline and pack candidate
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location 'https://github.com/mertacar-git/release-replay/releases/download/v0.1.0/release-replay-0.1.0.tgz' --output "$RUNNER_TEMP/replay-baseline.tgz"
+          mkdir "$RUNNER_TEMP/replay-candidate"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/replay-candidate"
+          mv "$RUNNER_TEMP/replay-candidate/"*.tgz "$RUNNER_TEMP/replay-candidate.tgz"
+      - uses: mertacar-git/release-replay@52e376a739c3ae91f02a4ceabc9b6fb9183cef40
+        with:
+          baseline: ${{ runner.temp }}/replay-baseline.tgz
+          candidate: ${{ runner.temp }}/replay-candidate.tgz
+          readme: docs/cli-contract.md
